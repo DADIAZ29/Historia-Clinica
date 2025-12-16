@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es"xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+    <title>Metrored Centro Medico </title>
+</head>
+<body>
+
+<!--NAV-->
+<nav class="bg-neutral-primary w-full border-b border-default">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+        <a th:href="@{https://www.metrored.med.ec/}" class="flex items-center space-x-3 rtl:space-x-reverse">
+            <span class="self-center text-xl text-blue-500 font-semibold whitespace-nowrap">Metrored Centro Medico </span>
+
+        </a>
+        <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+            <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
+                <li>
+                    <a th:href="@{/inicio}" class="block py-2 px-3 text-black bg-brand rounded md:bg-transparent md:text-fg-brand md:p-0" aria-current="page">Home</a>
+                </li>
+
+                <li>
+                    <a th:href="@{/registro}"  class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"> Registro</a>
+                </li>
+                <li>
+                    <a th:href="@{/registro/historia_clinica}" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Historia Clinica</a>
+                </li>
+                <li>
+                    <a href="#" class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent">Iniciar Sesión</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!--CARRUSEL-->
+<div id="default-carousel" class="relative w-full" data-carousel="slide">
+    <!-- Carousel wrapper -->
+    <div class="relative h-56 overflow-hidden rounded-base md:h-96">
+        <!-- Item 1 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{/imagenes/imagen1.jpg}" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 2 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{/imagenes/imagen2.webp}" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 3 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{/imagenes/imagen3.webp}" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 4 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{/imagenes/imagen4.jpg}" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 5 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img th:src="@{/imagenes/imagen6.webp}" class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+    </div>
+
+    <!-- Slider indicators -->
+    <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="true" aria-label="Slide 1" data-carousel-slide-to="0"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 2" data-carousel-slide-to="1"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 3" data-carousel-slide-to="2"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 4" data-carousel-slide-to="3"></button>
+        <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 5" data-carousel-slide-to="4"></button>
+    </div>
+    <!-- Slider controls -->
+    <button type="button" class="absolute top-0 start-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-prev>
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+            <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7"/></svg>
+            <span class="sr-only">Previous</span>
+        </span>
+    </button>
+    <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-base bg-white/30 dark:bg-gray-800/30 group-hover:bg-white/50 dark:group-hover:bg-gray-800/60 group-focus:ring-4 group-focus:ring-white dark:group-focus:ring-gray-800/70 group-focus:outline-none">
+            <svg class="w-5 h-5 text-white rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/></svg>
+            <span class="sr-only">Next</span>
+        </span>
+    </button>
+</div>
+
+<!--CARDS-->
+<div class="flex flex-wrap justify-center gap-6 p-4">
+
+    <!-- Card 1 -->
+    <div class="bg-neutral-primary-soft max-w-sm rounded-base shadow-xs text-center">
+        <a href="#">
+            <img class="rounded-t-base mx-auto"
+                 src="https://cdn.prod.website-files.com/5ff77fda733a79f653037d17/5ffbb29a0e826a093f9c489a_HealthApp_tiempo%202.webp"
+                 alt="Bienestar" />
+        </a>
+        <div class="p-6">
+      <span class="inline-flex items-center bg-brand-softer text-fg-brand-strong text-xs font-medium px-1.5 py-0.5 rounded-sm">
+        <!-- Icono -->
+        <svg class="w-3 h-3 me-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M18.122 17.645a7.185 7.185 0 0 1-2.656 2.495..."/>
+        </svg>
+      </span>
+            <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">
+                Pensamos en tu bienestar y el de tu familia
+            </h5>
+            <p>
+                Te ofrecemos prestaciones y productos médicos integrales, con los más altos estándares de calidad y la calidez que caracteriza a un buen servicio.
+
+            </p>
+            <a href="#"
+               class="inline-flex items-center text-white bg-brand hover:bg-brand-strong rounded-base text-sm px-4 py-2.5">
+                Read more
+                <svg class="w-4 h-4 ms-1.5 rtl:rotate-180 -me-0.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 26 26">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 12H5m14 0-4 4m4-4-4-4"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-neutral-primary-soft max-w-sm rounded-base shadow-xs text-center">
+        <a href="#">
+            <img class="rounded-t-base mx-auto"
+                 src="https://cdn.prod.website-files.com/5ff77fda733a79f653037d17/5ffbb29a0e826a093f9c489a_HealthApp_tiempo%202.webp"
+                 alt="Tiempo" />
+        </a>
+        <div class="p-6">
+            <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">
+                Comprendemos la importancia de tu tiempo
+            </h5>
+            <p>
+                Te proponemos opciones presenciales y virtuales, para que tú y tu familia puedan ser atendidos de manera eficiente, tomando en cuenta protocolos de bioseguridad y cuidándote en cada paso del proceso.
+
+            </p>
+            <a href="#" class="inline-flex items-center text-white bg-brand hover:bg-brand-strong rounded-base text-sm px-4 py-2.5">
+                Read more
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-neutral-primary-soft max-w-sm rounded-base shadow-xs text-center">
+        <a href="#">
+            <img class="rounded-t-base mx-auto"
+                 src="https://cdn.prod.website-files.com/5ff77fda733a79f653037d17/5ffb9462ad89a5cbe051ce34_HealthApp_tiempo%201.webp"
+                 alt="Apoyo" />
+        </a>
+        <div class="p-6">
+            <h5 class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">
+                Queremos apoyarte en todo momento
+            </h5>
+            <p>
+                Trabajamos con gran parte de las aseguradoras del país y también abrimos las puertas a clientes particulares, siempre pensando en el bienestar que mereces.
+
+            </p>
+            <a href="#" class="inline-flex items-center text-white bg-brand hover:bg-brand-strong rounded-base text-sm px-4 py-2.5">
+                Read more
+            </a>
+        </div>
+    </div>
+</div>
+
+<hr>
+
+<!--FOOTER-->
+<footer class="bg-neutral-primary-soft rounded-base shadow-xs m-4">
+    <div class="w-full mx-auto max-w-screen-xl p-8 grid grid-cols-1 md:grid-cols-4 gap-8 text-sm text-body">
+
+        <div>
+            <h6 class="mb-3 font-semibold text-heading">Nosotros</h6>
+            <ul class="space-y-2">
+                <li><a href="https://www.metrored.med.ec/nosotros/quienes-somos" class="hover:underline">¿Quiénes somos?</a></li>
+                <li><a href="https://www.metrored.med.ec/nosotros/canal-de-reporteria" class="hover:underline">Canal de reporte confidencial</a></li>
+                <li><a href="https://www.metrored.med.ec/nosotros/trabaja-con-nosotros" class="hover:underline">Trabaja con nosotros</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h6 class="mb-3 font-semibold text-heading">Servicios</h6>
+            <ul class="space-y-2">
+                <li><a href="https://www.metrored.med.ec/servicios/untitledcitas-medicas" class="hover:underline">Citas médicas</a></li>
+                <li><a href="https://www.metrored.med.ec/servicios/examenes-de-laboratorio" class="hover:underline">Exámenes de laboratorio</a></li>
+                <li><a href="https://www.metrored.med.ec/servicios/procedimientos-medicos" class="hover:underline">Procedimientos médicos</a></li>
+                <li><a href="https://www.metrored.med.ec/servicios/ocupacional" class="hover:underline">Salud y Seguridad Ocupacional</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h6 class="mb-3 font-semibold text-heading">Paquetes y Promociones</h6>
+            <ul class="space-y-2">
+                <li><a href="https://www.metrored.med.ec/paquetes-y-promociones/paquetes" class="hover:underline">Paquetes</a></li>
+                <li><a href="https://www.metrored.med.ec/paquetes-y-promociones/promociones" class="hover:underline">Promociones</a></li>
+                <li><a href="https://www.metrored.med.ec/centros-medicos" class="hover:underline">Centros médicos</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h6 class="mb-3 font-semibold text-heading">Más información</h6>
+            <ul class="space-y-2">
+                <li><a href="https://www.metrored.med.ec/cuadro-medico" class="hover:underline">Cuadro médico</a></li>
+                <li><a href="https://www.metrored.med.ec/contactanos" class="hover:underline">Contáctanos</a></li>
+                <li><a href="http://metrored.med.ec/blog" class="hover:underline">Blog</a></li>
+                <li><a href="https://www.metrored.med.ec/politicas-de-privacidad" class="hover:underline">Políticas de privacidad</a></li>
+                <li><a href="https://www.metrored.med.ec/terminos-y-condiciones" class="hover:underline">Términos y condiciones</a></li>
+                <li><a href="https://www.metrored.med.ec/terminos-y-condiciones-app/politica-de-privacidad-app" class="hover:underline">Aplicación</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
